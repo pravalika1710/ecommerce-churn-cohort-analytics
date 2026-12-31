@@ -1,0 +1,5 @@
+source_table,reason,count
+orders,duplicate_primary_key,1
+orders,invalid_amount,1
+orders,null_required_field,1
+orders,orphan_customer_fk,1

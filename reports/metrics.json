@@ -1,56 +1,154 @@
 {
-  "customers_modeled": 3602,
+  "data_type": "synthetic demo",
+  "observation_end": "2026-06-29",
   "churn_window_days": 90,
+  "label": "no completed purchase in next horizon days, among prior completed buyers",
+  "train_snapshot_rows": 8015,
+  "validation_customers": 3534,
+  "customers_modeled": 3602,
+  "test_cutoff": "2026-03-31",
   "churn_rate": 0.5861,
-  "best_model": "hist_gradient_boosting",
-  "models": {
+  "current_scored_customers": 3629,
+  "best_model": "logistic_regression",
+  "selection_metric": "validation PR-AUC",
+  "thresholds": {
+    "logistic_regression": 0.35,
+    "hist_gradient_boosting": 0.41
+  },
+  "validation": {
     "logistic_regression": {
-      "roc_auc": 0.8478,
-      "pr_auc": 0.8983,
-      "f1": 0.7946,
-      "precision": 0.8135,
-      "recall": 0.7765
+      "roc_auc": 0.8113,
+      "pr_auc": 0.8616,
+      "f1": 0.7787,
+      "precision": 0.6734,
+      "recall": 0.9231,
+      "brier_score": 0.1742,
+      "precision_at_top10pct": 0.9774,
+      "lift_at_top10pct": 1.7032,
+      "confusion_matrix": [
+        [
+          598,
+          908
+        ],
+        [
+          156,
+          1872
+        ]
+      ]
     },
     "hist_gradient_boosting": {
-      "roc_auc": 0.8504,
-      "pr_auc": 0.901,
-      "f1": 0.8015,
-      "precision": 0.8157,
-      "recall": 0.7879
+      "roc_auc": 0.8074,
+      "pr_auc": 0.8603,
+      "f1": 0.777,
+      "precision": 0.7012,
+      "recall": 0.8713,
+      "brier_score": 0.1764,
+      "precision_at_top10pct": 0.9831,
+      "lift_at_top10pct": 1.7131,
+      "confusion_matrix": [
+        [
+          753,
+          753
+        ],
+        [
+          261,
+          1767
+        ]
+      ]
     }
+  },
+  "models": {
+    "logistic_regression": {
+      "roc_auc": 0.8413,
+      "pr_auc": 0.8926,
+      "f1": 0.7914,
+      "precision": 0.6873,
+      "recall": 0.9327,
+      "brier_score": 0.1612,
+      "precision_at_top10pct": 0.9945,
+      "lift_at_top10pct": 1.6968,
+      "confusion_matrix": [
+        [
+          595,
+          896
+        ],
+        [
+          142,
+          1969
+        ]
+      ]
+    },
+    "hist_gradient_boosting": {
+      "roc_auc": 0.8416,
+      "pr_auc": 0.8933,
+      "f1": 0.7971,
+      "precision": 0.7208,
+      "recall": 0.8915,
+      "brier_score": 0.1595,
+      "precision_at_top10pct": 0.9917,
+      "lift_at_top10pct": 1.6921,
+      "confusion_matrix": [
+        [
+          762,
+          729
+        ],
+        [
+          229,
+          1882
+        ]
+      ]
+    }
+  },
+  "recency_baseline": {
+    "roc_auc": 0.8154,
+    "pr_auc": 0.8819
   },
   "top_churn_drivers": [
     {
-      "feature": "recency_at_cutoff",
-      "importance_auc_drop": 0.2202
-    },
-    {
-      "feature": "order_frequency_per_90d",
-      "importance_auc_drop": 0.0268
-    },
-    {
-      "feature": "hist_orders",
-      "importance_auc_drop": 0.0161
+      "feature": "recency_days",
+      "importance_pr_auc_drop": 0.1559
     },
     {
       "feature": "total_attempts",
-      "importance_auc_drop": 0.0156
+      "importance_pr_auc_drop": 0.0046
     },
     {
-      "feature": "tenure_days",
-      "importance_auc_drop": 0.013
+      "feature": "hist_orders",
+      "importance_pr_auc_drop": 0.0043
     },
     {
-      "feature": "hist_revenue",
-      "importance_auc_drop": 0.0054
-    },
-    {
-      "feature": "avg_order_value",
-      "importance_auc_drop": 0.0048
+      "feature": "orders_prev90",
+      "importance_pr_auc_drop": 0.0036
     },
     {
       "feature": "tier",
-      "importance_auc_drop": 0.0034
+      "importance_pr_auc_drop": 0.0031
+    },
+    {
+      "feature": "hist_revenue",
+      "importance_pr_auc_drop": 0.0028
+    },
+    {
+      "feature": "orders_last90",
+      "importance_pr_auc_drop": 0.0028
+    },
+    {
+      "feature": "acquisition_channel",
+      "importance_pr_auc_drop": 0.0022
     }
-  ]
+  ],
+  "portfolio": {
+    "as_of": "2026-06-29",
+    "registered_customers": 4000,
+    "ever_buyers": 3629,
+    "completed_orders": 21895,
+    "attempted_orders": 25000,
+    "net_sales": 3541042.57,
+    "aov": 161.73,
+    "repeat_purchase_rate": 0.8567,
+    "inactive_90d_rate": 0.5817,
+    "observed_revenue_per_buyer": 975.76,
+    "contribution_proxy_12m": 177.26,
+    "assumed_contribution_margin": 0.3
+  }
 }

@@ -1,0 +1,4 @@
+risk_band,customers,historical_sales,mean_score
+Low,709,1496640.23,0.2034
+Medium,998,1063578.18,0.4975
+High,1922,980824.16,0.8905

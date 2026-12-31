@@ -1,0 +1,30 @@
+{
+  "tables": {
+    "products": {
+      "raw": 120,
+      "clean": 120,
+      "rejected": 0
+    },
+    "customers": {
+      "raw": 4000,
+      "clean": 4000,
+      "rejected": 0
+    },
+    "orders": {
+      "raw": 25004,
+      "clean": 25000,
+      "rejected": 4
+    },
+    "order_items": {
+      "raw": 25000,
+      "clean": 25000,
+      "rejected": 0
+    }
+  },
+  "orders_raw": 25004,
+  "orders_loaded": 25000,
+  "quarantined_count": 4,
+  "products_loaded": 120,
+  "customers_loaded": 4000,
+  "order_items_loaded": 25000
+}
