@@ -28,3 +28,8 @@ CALCULATE(DISTINCTCOUNT(orders[customer_id]), orders[status] = "completed")
 
 ARPU = DIVIDE([Gross Revenue], [Active Customers], 0)
 ```
+
+## 4. Verified export route
+Import the generated CSV files in reports/ after running python -m src.run_demo.
+PostgreSQL scripts are query references; no pre-created views or PBIX supplied.
+Rename the "Gross Revenue" measure above to **Completed Net Sales**, since order_amount already excludes discounts. Weighted AOV uses total sales divided by distinct completed orders. Cohort retention preserves blanks for unobserved months. Model risk is not campaign uplift.
