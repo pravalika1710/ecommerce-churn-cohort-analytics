@@ -1,9 +1,8 @@
--- RFM Segmentation using CTEs and NTILE window functions (PostgreSQL)
+-- RFM Segmentation using CTEs and tie-preserving rank window functions (PostgreSQL)
 
 WITH reference_date AS (
     SELECT MAX(order_date) AS as_of_date
     FROM orders
-    WHERE status = 'completed'
 ),
 customer_metrics AS (
     SELECT
@@ -23,9 +22,9 @@ customer_metrics AS (
 rfm_scores AS (
     SELECT
         *,
-        NTILE(5) OVER (ORDER BY recency_days DESC) AS r_score,
-        NTILE(5) OVER (ORDER BY frequency ASC) AS f_score,
-        NTILE(5) OVER (ORDER BY monetary ASC) AS m_score
+        CEIL(5.0*RANK() OVER (ORDER BY recency_days DESC)/COUNT(*) OVER ())::int AS r_score,
+        CEIL(5.0*RANK() OVER (ORDER BY frequency ASC)/COUNT(*) OVER ())::int AS f_score,
+        CEIL(5.0*RANK() OVER (ORDER BY monetary ASC)/COUNT(*) OVER ())::int AS m_score
     FROM customer_metrics
 )
 SELECT

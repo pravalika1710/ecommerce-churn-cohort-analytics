@@ -8,3 +8,10 @@ data/raw/*.csv
 data/*.db
 reports/*.joblib
 .DS_Store
+*.db
+*.sqlite
+.env.*
+!.env.example
+data/raw/
+reports/*.joblib
+.streamlit/secrets.toml
